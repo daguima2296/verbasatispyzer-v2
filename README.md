@@ -38,7 +38,7 @@ Pour bien juger ce reste, souvent très court, un second lecteur connaît le sen
 Résultats :
 - 60 phrases jamais vues : 47 bien classées, contre 42 pour le modèle précédent. Sur les 30 ironiques, 24 contre 17 ; sur les 30 sincères, 23 contre 25.
 - L'ironie est nommée 18 fois sur 30, avec 2 fausses alertes sur 30.
-- Sur 8 243 avis de test, 94 sont signalés, dont 79 viennent de clients mécontents. Le score global reste stable : 91,8 % d'avis bien classés, contre 92,4 %.
+- Sur 8 243 avis de test, 94 sont signalés, dont 79 viennent de clients mécontents. Le score global reste stable : 91,9 % d'avis bien classés, contre 92,4 %.
 
 ## Limites
 - Il manque encore les moqueries sans mot de plainte : « Toujours aussi ponctuels, quatre jours après la date ».
