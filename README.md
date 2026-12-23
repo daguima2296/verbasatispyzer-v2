@@ -28,6 +28,8 @@ Répondre toujours « satisfait » donnerait 65,7 %. Le modèle allégé de ce d
 
 Certaines expressions se lisent d'un bloc : « bons à rien » n'est pas un compliment, « pas mal du tout » en est un. Une liste les repère avant le modèle. Sur les avis de test, l'expression donne la bonne réponse 843 fois sur 873.
 
+Les smileys comptent aussi, avec le poids observé dans les avis : 😡 accompagne toujours un client mécontent, « :( » trois fois sur quatre.
+
 Pour bien juger ce reste, souvent très court, un second lecteur connaît le sens des mots :
 - **vecteurs de mots fastText français** de [spaCy](https://spacy.io/models/fr) (`fr_core_news_lg`, licence CC0), réduits à 100 dimensions ;
 - **TF-IDF** sur les mots et les morceaux de mots ;

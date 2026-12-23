@@ -16,7 +16,7 @@
       }
       return z;
     }
-    return function (texte) {
+    function lireMots(texte) {
       const t = texte.normalize("NFC"), tout = lire(t, false); let p = tout.probas["1"]; const fige = zonesDe("toujours", nu(t))[0];
       if (fige) return { satisfait: Math.min(p, .05), ironie: true, reste: null, compliments: [fige.slice(0, 2)], lecture: tout, t };
       const niee = new RegExp(indices.niee), n = nu(t), expr = (k, niees = false) => zonesDe(k, n).filter(([a]) => niee.test(n.slice(0, a)) === niees).map(z => z.slice(0, 2));
@@ -28,6 +28,12 @@
       const zones = compliments(t), ecartees = expr("insulte", true); if (ecartees.length && !zones.length) p = Math.max(p, lire(sans(ecartees), false).probas["1"]); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
       const q = zones.length && reste.trim().split(/\s+/).length > 1 ? lire(reste, false).probas["1"] : null, ironie = q !== null && q < SEUIL;
       return { satisfait: ironie ? Math.min(p, q) : p, ironie, reste: q, compliments: zones, lecture: tout, t, texteReste: reste.replace(/\s+/g, " ").replace(/^[\s,.!?;:]+/, "").trim() };
+    }
+    return function (texte) { // les mots, puis les smileys
+      const r = lireMots(texte), [fache, triste, joyeux] = ["fache", "triste", "joyeux"].map(k => zonesDe("smiley_" + k, r.t).map(z => z.slice(0, 2))), p = r.satisfait;
+      if (fache.length) return { ...r, satisfait: Math.min(p, .05), ironie: r.ironie || p > .5, smileys: [...fache, ...triste].sort((a, b) => a[0] - b[0]), humeur: "fache" };
+      if (triste.length || (joyeux.length && !r.ironie && !r.insultes)) { const c = p / Math.max(1 - p, 1e-9) * (triste.length ? .2 : 5); return { ...r, satisfait: c / (1 + c), smileys: triste.length ? triste : joyeux, humeur: triste.length ? "triste" : "joyeux" }; }
+      return r;
     };
   }
   hors.creerIronie = creerIronie;

@@ -55,6 +55,19 @@ def cacher(texte: str, zones: list[tuple[int, int]]) -> str:
 
 
 def lire(satisfaction, texte: str) -> dict:
+    """La lecture complète : les mots, puis les smileys, avec le poids observé dans les vrais avis."""
+    r, t = lire_mots(satisfaction, texte), unicodedata.normalize("NFC", texte)
+    fache, triste, joyeux = ([m.span() for m in INDICES["smiley_" + k].finditer(t)] for k in ("fache", "triste", "joyeux"))
+    p = r["satisfait"]
+    if fache:  # presque toujours un client mécontent, même après un compliment
+        return {**r, "satisfait": min(p, .05), "ironie": r["ironie"] or p > .5, "smileys": sorted(fache + triste)}
+    if triste or joyeux and not r["ironie"] and "insultes" not in r:
+        cote = p / max(1 - p, 1e-9) * (.2 if triste else 5)
+        return {**r, "satisfait": cote / (1 + cote), "smileys": triste or joyeux}
+    return r
+
+
+def lire_mots(satisfaction, texte: str) -> dict:
     """Satisfaction corrigée de l'ironie. `satisfaction` donne une probabilité pour chaque texte d'une liste."""
     p, zones = float(satisfaction([texte])[0]), compliments(texte)
     fige = INDICES["toujours"].search(nu(texte))  # « merci pour rien » se moque toujours
