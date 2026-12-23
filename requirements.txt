@@ -1,0 +1,5 @@
+scikit-learn==1.9.1
+joblib
+pandas
+streamlit>=1.30
+pytest
