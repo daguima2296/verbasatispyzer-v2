@@ -3,3 +3,5 @@ joblib
 pandas
 streamlit>=1.30
 pytest
+spacy
+scipy
