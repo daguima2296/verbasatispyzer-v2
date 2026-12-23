@@ -2,7 +2,7 @@
 
 Prédire si un client est satisfait à partir de son avis, et montrer quels mots ont compté.
 
-**Essayer en ligne :** https://daguima2296.github.io/#projets
+**Essayer en ligne :** https://daguima2296.github.io/projets/verbasatispyzer.html
 
 ## Ce que j'ai corrigé
 La première version (2023, formation Data Scientist DataScientest) retirait les mots vides avant l'entraînement, dont « ne » et « pas ». Le mot « pas » figure dans 32 % des avis bruts, mais dans 0,4 % des avis nettoyés : « je ne suis pas satisfait » devenait « satisfait ».
