@@ -14,7 +14,7 @@ import pandas as pd
 import spacy
 from sklearn.model_selection import train_test_split
 
-from verbasatispyzer.ironie import compliments, lire
+from verbasatispyzer.ironie import lire
 from verbasatispyzer.lecteur import Lecteur, Vecteurs, mots
 
 def combiner(c: dict, n: int = 3000, graine: int = 0) -> list[tuple[str, int]]:
@@ -50,9 +50,8 @@ if __name__ == "__main__":
 
     satisfaction = lambda t: lecteur.probas(t)[:, 1]
     p, vrai = satisfaction(list(test.commentaire)), test.satisfait.to_numpy()
-    r = [lire(satisfaction, t) if compliments(t) else None for t in test.commentaire]
-    ironie = np.array([bool(x and x["ironie"]) for x in r])
-    apres = (p > .5) & ~ironie
+    r = [lire(satisfaction, t) for t in test.commentaire]
+    ironie, apres = np.array([x["ironie"] for x in r]), np.array([x["satisfait"] > .5 for x in r])
     res = {"avis_test": len(test), "bien_classes": round(float((apres == vrai).mean()), 4), "insatisfaits_reperes": round(float((~apres[vrai == 0]).mean()), 4),
            "sans_ironie_bien_classes": round(float(((p > .5) == vrai).mean()), 4), "avis_signales": int(ironie.sum()), "dont_mecontents": int((vrai[ironie] == 0).sum())}
     ancien = joblib.load("modeles/satisfaction.joblib")

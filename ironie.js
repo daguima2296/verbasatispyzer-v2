@@ -17,9 +17,15 @@
       return z;
     }
     return function (texte) {
-      const t = texte.normalize("NFC"), tout = lire(t, false), p = tout.probas["1"], fige = zonesDe("toujours", nu(t))[0];
+      const t = texte.normalize("NFC"), tout = lire(t, false); let p = tout.probas["1"]; const fige = zonesDe("toujours", nu(t))[0];
       if (fige) return { satisfait: Math.min(p, .05), ironie: true, reste: null, compliments: [fige.slice(0, 2)], lecture: tout, t };
-      const zones = compliments(t); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
+      const niee = new RegExp(indices.niee), n = nu(t), expr = (k, niees = false) => zonesDe(k, n).filter(([a]) => niee.test(n.slice(0, a)) === niees).map(z => z.slice(0, 2));
+      const sans = l => { let x = t; [...l].reverse().forEach(([a, b]) => { x = x.slice(0, a) + " " + x.slice(b); }); return x; }, assez = x => x.trim().split(/\s+/).length > 1, mince = x => x.trim().split(/\s+/).length < 5;
+      const insultes = expr("insulte");
+      if (insultes.length) { const r = sans(insultes), ironie = assez(r) && lire(r, false).probas["1"] > .5 && !zonesDe("contraste", n).length; return { satisfait: Math.min(p, .05), ironie, reste: null, compliments: ironie ? compliments(t) : [], insultes, lecture: tout, t }; }
+      const tournures = expr("faux_negatif");
+      if (tournures.length) { const r = sans(tournures); if (mince(r) || lire(r, false).probas["1"] > .35) return { satisfait: Math.max(p, .9), ironie: false, reste: null, compliments: [], tournures, lecture: tout, t }; }
+      const zones = compliments(t), ecartees = expr("insulte", true); if (ecartees.length && !zones.length) p = Math.max(p, lire(sans(ecartees), false).probas["1"]); let reste = t; [...zones].reverse().forEach(([a, b]) => { reste = reste.slice(0, a) + " " + reste.slice(b); });
       const q = zones.length && reste.trim().split(/\s+/).length > 1 ? lire(reste, false).probas["1"] : null, ironie = q !== null && q < SEUIL;
       return { satisfait: ironie ? Math.min(p, q) : p, ironie, reste: q, compliments: zones, lecture: tout, t, texteReste: reste.replace(/\s+/g, " ").replace(/^[\s,.!?;:]+/, "").trim() };
     };

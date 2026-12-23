@@ -1,10 +1,10 @@
 {
  "avis_test": 8243,
- "bien_classes": 0.9185,
- "insatisfaits_reperes": 0.9249,
+ "bien_classes": 0.9181,
+ "insatisfaits_reperes": 0.9252,
  "sans_ironie_bien_classes": 0.9187,
- "avis_signales": 102,
- "dont_mecontents": 90,
+ "avis_signales": 94,
+ "dont_mecontents": 79,
  "ironiques": {
   "n": 30,
   "avant": 17,

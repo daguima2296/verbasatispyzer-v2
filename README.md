@@ -26,6 +26,8 @@ Répondre toujours « satisfait » donnerait 65,7 %. Le modèle allégé de ce d
 ## L'ironie
 « Bravo, trois semaines pour un colis vide » : le programme cache le compliment et relit le reste. S'il ne reste qu'une plainte, le compliment se moquait. Un « mais » entre les deux annonce une nuance, pas une moquerie.
 
+Certaines expressions se lisent d'un bloc : « bons à rien » n'est pas un compliment, « pas mal du tout » en est un. Une liste les repère avant le modèle. Sur les avis de test, l'expression donne la bonne réponse 843 fois sur 873.
+
 Pour bien juger ce reste, souvent très court, un second lecteur connaît le sens des mots :
 - **vecteurs de mots fastText français** de [spaCy](https://spacy.io/models/fr) (`fr_core_news_lg`, licence CC0), réduits à 100 dimensions ;
 - **TF-IDF** sur les mots et les morceaux de mots ;
@@ -34,7 +36,7 @@ Pour bien juger ce reste, souvent très court, un second lecteur connaît le sen
 Résultats :
 - 60 phrases jamais vues : 47 bien classées, contre 42 pour le modèle précédent. Sur les 30 ironiques, 24 contre 17 ; sur les 30 sincères, 23 contre 25.
 - L'ironie est nommée 18 fois sur 30, avec 2 fausses alertes sur 30.
-- Sur 8 243 avis de test, 102 sont signalés, dont 90 viennent de clients mécontents. Le score global reste stable : 91,9 % d'avis bien classés, contre 92,4 %.
+- Sur 8 243 avis de test, 94 sont signalés, dont 79 viennent de clients mécontents. Le score global reste stable : 91,8 % d'avis bien classés, contre 92,4 %.
 
 ## Limites
 - Il manque encore les moqueries sans mot de plainte : « Toujours aussi ponctuels, quatre jours après la date ».

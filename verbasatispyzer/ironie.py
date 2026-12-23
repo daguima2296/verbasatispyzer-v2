@@ -41,6 +41,12 @@ def compliments(texte: str) -> list[tuple[int, int]]:
     return trouves
 
 
+def expressions(nom: str, texte: str, niees: bool = False) -> list[tuple[int, int]]:
+    """Les expressions toutes faites, ou celles qui sont niées : « vous n'êtes pas des voleurs »."""
+    t = nu(texte)
+    return [m.span() for m in INDICES[nom].finditer(t) if bool(INDICES["niee"].search(t[:m.start()])) == niees]
+
+
 def cacher(texte: str, zones: list[tuple[int, int]]) -> str:
     t = unicodedata.normalize("NFC", texte)
     for a, b in reversed(zones):
@@ -54,6 +60,19 @@ def lire(satisfaction, texte: str) -> dict:
     fige = INDICES["toujours"].search(nu(texte))  # « merci pour rien » se moque toujours
     if fige:
         return {"satisfait": min(p, .05), "ironie": True, "reste": None, "compliments": [fige.span()]}
+    insultes = expressions("insulte", texte)
+    if insultes:  # « bons à rien » : lus un par un, « bons » serait un compliment
+        reste = cacher(texte, insultes)
+        aimable = len(reste.split()) > 1 and float(satisfaction([reste])[0]) > .5 and not INDICES["contraste"].search(nu(texte))
+        return {"satisfait": min(p, .05), "ironie": aimable, "reste": None, "compliments": zones if aimable else [], "insultes": insultes}
+    tournures = expressions("faux_negatif", texte)
+    if tournures:  # « pas mal du tout » : un compliment qui en a l'air du contraire
+        reste = cacher(texte, tournures)
+        if len(reste.split()) < 5 or float(satisfaction([reste])[0]) > .35:
+            return {"satisfait": max(p, .9), "ironie": False, "reste": None, "compliments": [], "tournures": tournures}
+    ecartees = expressions("insulte", texte, niees=True)
+    if ecartees and not zones:  # « je craignais des escrocs » n'accuse personne
+        p = max(p, float(satisfaction([cacher(texte, ecartees)])[0]))
     reste = cacher(texte, zones)
     q = float(satisfaction([reste])[0]) if zones and len(reste.split()) > 1 else None
     ironie = q is not None and q < SEUIL
